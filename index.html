@@ -31,12 +31,23 @@ h1{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2
   border-bottom:1px solid var(--sand)}
 .controls.slim{padding:8px 0 6px}
 .controls.slim .search{padding:8px 14px;font-size:15px}
-.controls.slim #regions{display:none}
-.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--sand);
+.controls.slim #regions,.controls.slim #popular{display:none}
+.searchwrap{position:relative}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 42px 12px 14px;border:1.5px solid var(--sand);
   border-radius:10px;background:#fff;color:var(--ink);outline:none}
 .search:focus{border-color:var(--teal)}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.clearq{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;
+  border:none;background:none;font-size:17px;color:var(--muted);cursor:pointer;display:none}
+.summary{display:none;align-items:center;gap:9px;margin-top:9px;padding:8px 12px;border-radius:9px;
+  background:var(--tint);font-size:13.5px;font-weight:700;color:var(--teal)}
+.summary.show{display:flex}
+.summary .sp{flex:1}
+.summary button{font:inherit;font-size:12.5px;font-weight:700;color:var(--verm);background:#fff;
+  border:1.5px solid var(--verm);border-radius:999px;padding:4px 11px;cursor:pointer;min-height:32px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 2px 2px}
+.chips .lab{flex:0 0 100%;font-size:12px;color:var(--muted);font-weight:700}
+#popular{padding-top:8px}
+#popular .chip{border-style:dashed;color:var(--teal)}
 .chip{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:500;padding:6px 13px;border-radius:999px;
   border:1.5px solid var(--sand);background:#fff;color:var(--ink);cursor:pointer}
 .chip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
@@ -46,12 +57,14 @@ h1{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2
 .count .sp{flex:1}
 .mini{font:inherit;font-size:12.5px;font-weight:700;color:var(--teal);background:none;border:none;
   cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+.share{font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--verm);border:none;
+  border-radius:999px;padding:8px 16px;cursor:pointer;min-height:38px}
 .section{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;cursor:pointer;
   background:#fff;border:1px solid var(--sand);border-radius:12px;padding:15px 17px;margin-top:11px}
+.section.open{position:sticky;top:var(--controls-h,150px);z-index:5;box-shadow:0 4px 12px rgba(31,42,46,.10)}
 .section h3{font-size:17px;font-weight:900;color:var(--teal);letter-spacing:-.01em}
 .section span{font-size:12.5px;color:var(--muted)}
-.section .chev{margin-left:auto;color:var(--muted);font-size:15px;transition:transform .15s}
-.section.open .chev{transform:rotate(90deg)}
+.section .chev{margin-left:auto;color:var(--muted);font-size:15px}
 .group{display:none}
 .group.open{display:block}
 .row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--sand);
@@ -62,17 +75,26 @@ h1{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2
   padding:2px 8px;border-radius:999px;white-space:nowrap}
 .badge.ok{background:#E2EFE9;color:#14634A}
 .badge.kr{background:#E4EDF7;color:#2C5F8A}
-.badge.chk{background:#ECEAE2;color:#8A8D93}
+.badge.chk{background:none;color:#A8AFB3;font-weight:500;padding:2px 0}
 .badge.pause{background:#F3E2DE;color:#9C3A2B}
+.row.pause{opacity:.55;filter:saturate(.4)}
 .sub2{font-size:13px;color:#3D4A4D;margin-top:3px;line-height:1.5}
-.sub2 .dim{color:var(--muted)}
-.fix{font-size:11.5px;color:#B4BCC0;text-decoration:none;white-space:nowrap}
+.sub2.dim{color:var(--muted)}
+.addr{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.addr.copied{color:var(--teal);font-weight:700;text-decoration:none}
+.morebtn{font:inherit;font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;
+  padding:6px 2px;min-height:32px}
+.more{display:none;font-size:12.5px;padding:2px 0 4px}
+.more.open{display:block}
+.more a{color:var(--teal);font-weight:700}
 .actions{display:flex;gap:7px;flex:0 0 auto;align-self:center}
-.btn{display:flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:700;
+.btn{display:flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;font-size:13.5px;font-weight:700;
   text-decoration:none;text-align:center;white-space:nowrap;
   padding:8px 15px;border-radius:9px;border:1.5px solid var(--teal);color:var(--teal);background:#fff}
 .btn.call{background:var(--teal);color:#fff}
+.btn.disabled{background:#E8E6DF;border-color:#D8D4C8;color:#9AA0A3;pointer-events:none}
 .btn:active{opacity:.75}
+iframe[src*="netlify"],div[class*="netlify-badge"],a[href*="netlify.com"][class*="badge"]{display:none!important}
 #topBtn{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
   border:none;background:var(--teal);color:#fff;font-size:19px;cursor:pointer;
   box-shadow:0 4px 14px rgba(15,76,76,.35);display:none;z-index:20}
@@ -97,14 +119,19 @@ footer a{color:var(--teal)}
   </header>
 
   <div class="controls">
-    <input class="search" id="q" type="search" placeholder="상호, 업종, 동네로 검색" autocomplete="off">
-    <div class="chips" id="cats"></div>
+    <div class="searchwrap">
+      <input class="search" id="q" type="search" placeholder="상호·업종·권역 검색 (예: 스시, 바헤이븐, dental)" autocomplete="off">
+      <button class="clearq" id="clearQ" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="chips" id="popular"></div>
     <div class="chips" id="regions"></div>
+    <div class="summary" id="summary"><span id="summaryText"></span><span class="sp"></span>
+      <button id="clearAll">전체 해제</button></div>
   </div>
 
   <div class="count"><span id="count"></span><span class="sp"></span>
     <button class="mini" id="toggleAll" style="display:none">모두 펼치기</button>
-    <button class="mini" id="copyLink">이 목록 링크 복사</button></div>
+    <button class="share" id="copyLink">🔗 공유</button></div>
   <main id="list"><div class="empty">불러오는 중이에요.</div></main>
 
   <a class="tip" href="https://docs.google.com/spreadsheets/d/1YI9vUxNMevPJmILyWcPLXduqpjnhZS6ztO9d_aKHjtk/edit#gid=33" target="_blank" rel="noopener">
@@ -132,6 +159,8 @@ const params = new URLSearchParams(location.search);
 if (CATEGORIES.includes(params.get("cat"))) cat = params.get("cat");
 if (REGIONS.includes(params.get("area"))) region = params.get("area");
 if (params.get("q")) query = params.get("q");
+if (!params.toString()) openGroups.add("식당"); // 첫 방문: 최다 카테고리 기본 펼침
+const POPULAR = ["스시", "치과", "미용", "부동산", "태권도", "카페", "마트"];
 
 function syncURL(){
   const p = new URLSearchParams();
@@ -166,25 +195,46 @@ function badgeClass(status){
 function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 function card(p){
+  const paused = p.status.includes("⏸");
   const phone = (p.contact.match(/(\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})/) || [])[1];
   const email = (p.contact.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0];
   const mapQ = encodeURIComponent(p.name.replace(/\(구[^)]*\)/g,"").trim() + " " + p.addr + " Ottawa");
   let actions = "";
-  if (phone) actions += `<a class="btn call" href="tel:${phone.replace(/[^\d]/g,"")}">전화</a>`;
+  if (phone) actions += paused
+    ? `<span class="btn disabled" aria-disabled="true">전화</span>`
+    : `<a class="btn call" href="tel:${phone.replace(/[^\d]/g,"")}">전화</a>`;
   else if (email) actions += `<a class="btn call" href="mailto:${esc(email)}">이메일</a>`;
   if (!/매장 없음|가상/.test(p.addr))
     actions += `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">지도</a>`;
   const line2 = [p.type, p.region].filter(Boolean).map(esc).join(" · ");
   const contactLine = email ? esc(email) : "";
-  return `<article class="row">
+  const addrHtml = p.addr
+    ? `<span class="addr" data-copy="${esc(p.addr)}" title="탭하면 주소 복사">${esc(p.addr)}</span>` : "";
+  return `<article class="row ${paused ? "pause" : ""}">
     <div class="info">
       <h2>${esc(p.name)}</h2>${p.status ? `<span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span>` : ""}
       ${line2 ? `<p class="sub2">${line2}</p>` : ""}
-      ${p.addr || contactLine ? `<p class="sub2 dim">${esc(p.addr)}${p.addr && contactLine ? " · " : ""}${contactLine}
-        <a class="fix" href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=33" target="_blank" rel="noopener">수정 제보</a></p>` : ""}
+      ${p.addr || contactLine ? `<p class="sub2 dim">${addrHtml}${p.addr && contactLine ? " · " : ""}${contactLine}</p>` : ""}
+      <button class="morebtn" type="button">⋯ 더보기</button>
+      <div class="more"><a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=33" target="_blank" rel="noopener">✎ 수정 제보</a></div>
     </div>
     <div class="actions">${actions}</div>
   </article>`;
+}
+const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+function choseong(s){
+  return [...s].map(ch => {
+    const c = ch.charCodeAt(0) - 0xAC00;
+    return c >= 0 && c < 11172 ? CHO[Math.floor(c / 588)] : ch;
+  }).join("");
+}
+function matches(p, q){
+  if (!q) return true;
+  const hay = (p.name + " " + p.type + " " + p.addr + " " + p.region + " " + p.cat).toLowerCase();
+  const flat = s => s.replace(/[\s·\-()]/g, "");
+  if (hay.includes(q) || flat(hay).includes(flat(q))) return true;
+  if (/^[ㄱ-ㅎ]+$/.test(q) && choseong(p.name).replace(/\s/g, "").includes(q)) return true;
+  return false;
 }
 
 function statusRank(s){
@@ -199,10 +249,19 @@ function render(){
   const hits = places.filter(p =>
     (cat === "전체" || p.cat === cat) &&
     (region === "전체" || p.region === region) &&
-    (!q || (p.name + " " + p.type + " " + p.addr + " " + p.region + " " + p.cat).toLowerCase().includes(q))
+    matches(p, q)
   ).sort((a, b) => statusRank(a.status) - statusRank(b.status) || a.name.localeCompare(b.name, "ko"));
   document.getElementById("count").textContent =
     hits.length === places.length ? `전체 ${places.length}곳` : `${hits.length}곳 찾았어요`;
+  document.getElementById("clearQ").style.display = query ? "block" : "none";
+  const parts = [];
+  if (cat !== "전체") parts.push(cat);
+  if (region !== "전체") parts.push(region);
+  if (q) parts.push(`"${query.trim()}"`);
+  const summary = document.getElementById("summary");
+  summary.classList.toggle("show", parts.length > 0);
+  document.getElementById("summaryText").textContent =
+    parts.length ? `${parts.join(" · ")} · ${hits.length}곳` : "";
   const grouped = cat === "전체" && !q;
   const toggle = document.getElementById("toggleAll");
   toggle.style.display = grouped && hits.length ? "" : "none";
@@ -218,7 +277,7 @@ function render(){
       if (!items.length) return "";
       const open = openGroups.has(c);
       return `<button class="section ${open ? "open" : ""}" data-cat="${esc(c)}">
-          <h3>${esc(c)}</h3><span>${items.length}곳</span><span class="chev">▸</span></button>
+          <h3>${esc(c)}</h3><span>${items.length}곳</span><span class="chev">${open ? "▾" : "▸"}</span></button>
         <div class="group ${open ? "open" : ""}">${items.map(card).join("")}</div>`;
     }).join("");
     document.querySelectorAll(".section").forEach(b => b.onclick = () => {
@@ -238,24 +297,45 @@ function chips(el, items, cls, get, set){
   el.querySelectorAll(".chip").forEach(b => b.onclick = () => { set(b.dataset.v); drawChips(); render(); });
 }
 function drawChips(){
-  const inRegion = places.filter(p => region === "전체" || p.region === region);
   const inCat = places.filter(p => cat === "전체" || p.cat === cat);
-  const cats = CATEGORIES.map(c => {
-    if (!places.length || c === "전체") return c;
-    const n = inRegion.filter(p => p.cat === c).length;
-    return [c, `${c} ${n}`, n];
-  });
   const regs = REGIONS.map(r => {
     if (!places.length || r === "전체") return r;
     const n = inCat.filter(p => p.region === r).length;
     return [r, `${r} ${n}`, n];
   });
-  chips(document.getElementById("cats"), cats, "", () => cat, v => cat = v);
+  const pop = document.getElementById("popular");
+  pop.innerHTML = `<span class="lab">인기 검색</span>` + POPULAR.map(t =>
+    `<button class="chip ${query.trim() === t ? "on" : ""}" data-v="${esc(t)}">${esc(t)}</button>`).join("");
+  pop.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    query = query.trim() === b.dataset.v ? "" : b.dataset.v;
+    qInput.value = query; drawChips(); render();
+  });
   chips(document.getElementById("regions"), regs, "region", () => region, v => region = v);
 }
 const qInput = document.getElementById("q");
 qInput.value = query;
-qInput.addEventListener("input", e => { query = e.target.value; render(); });
+qInput.addEventListener("input", e => { query = e.target.value; drawChips(); render(); });
+document.getElementById("clearQ").onclick = () => {
+  query = ""; qInput.value = ""; drawChips(); render(); qInput.focus();
+};
+document.getElementById("clearAll").onclick = () => {
+  cat = "전체"; region = "전체"; query = ""; qInput.value = "";
+  drawChips(); render();
+};
+document.getElementById("list").addEventListener("click", async e => {
+  const addr = e.target.closest(".addr");
+  if (addr){
+    try {
+      await navigator.clipboard.writeText(addr.dataset.copy);
+      const old = addr.textContent;
+      addr.textContent = "✓ 주소 복사됨"; addr.classList.add("copied");
+      setTimeout(() => { addr.textContent = old; addr.classList.remove("copied"); }, 1600);
+    } catch {}
+    return;
+  }
+  const more = e.target.closest(".morebtn");
+  if (more) more.nextElementSibling.classList.toggle("open");
+});
 document.getElementById("toggleAll").onclick = () => {
   const all = CATEGORIES.slice(1).every(c => openGroups.has(c));
   openGroups.clear();
@@ -265,14 +345,20 @@ document.getElementById("toggleAll").onclick = () => {
 document.getElementById("copyLink").onclick = async e => {
   try { await navigator.clipboard.writeText(location.href); e.target.textContent = "복사됐어요"; }
   catch { e.target.textContent = "주소창에서 복사해 주세요"; }
-  setTimeout(() => e.target.textContent = "이 목록 링크 복사", 1800);
+  setTimeout(() => e.target.textContent = "🔗 공유", 1800);
 };
 const topBtn = document.getElementById("topBtn");
 const controls = document.querySelector(".controls");
+function setControlsH(){
+  document.documentElement.style.setProperty("--controls-h", controls.offsetHeight + "px");
+}
 addEventListener("scroll", () => {
   topBtn.style.display = scrollY > 600 ? "block" : "none";
   controls.classList.toggle("slim", scrollY > 320);
+  setControlsH();
 });
+addEventListener("resize", setControlsH);
+setControlsH();
 topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 drawChips();
 
