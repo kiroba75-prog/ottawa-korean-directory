@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오타와 한인 동네가이드</title>
+<meta name="description" content="오타와에 사는 한인 이웃을 위한 업소 안내. 식당, 마트, 미용, 의료, 부동산, 교육 등 한인 업소를 지역별로 찾아보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0F4C4C; --verm:#C73E2C; --paper:#FBFAF7; --ink:#1F2A2E;
+  --sand:#E3DED2; --tint:#E6EFEF; --muted:#5C6B6E; --stripe:#F2F0E9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans KR",sans-serif;background:var(--paper);color:var(--ink);
+  -webkit-font-smoothing:antialiased;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
+header{padding:34px 0 0}
+.eyebrow{font-size:13px;color:var(--muted)}
+h1{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2px 0 12px}
+.stripe{height:5px;background:var(--verm);border-radius:2px;margin-bottom:14px}
+.sub{font-size:14px;color:var(--muted)}
+.sub b{color:var(--teal)}
+.controls{position:sticky;top:0;background:var(--paper);padding:14px 0 10px;z-index:10;
+  border-bottom:1px solid var(--sand)}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--sand);
+  border-radius:10px;background:#fff;color:var(--ink);outline:none}
+.search:focus{border-color:var(--teal)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:500;padding:6px 13px;border-radius:999px;
+  border:1.5px solid var(--sand);background:#fff;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.chip.region.on{background:var(--verm);border-color:var(--verm)}
+.count{font-size:13px;color:var(--muted);padding:14px 2px 4px}
+.card{background:#fff;border:1px solid var(--sand);border-radius:12px;padding:16px 18px;margin-top:12px}
+.card h2{font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.tag{font-size:12px;font-weight:500;padding:2.5px 9px;border-radius:999px;background:var(--tint);color:var(--teal)}
+.tag.region{background:var(--stripe);color:var(--ink)}
+.badge{font-size:12px;font-weight:700;padding:2.5px 9px;border-radius:999px}
+.badge.ok{background:#E2EFE9;color:#14634A}
+.badge.kr{background:#E4EDF7;color:#2C5F8A}
+.badge.chk{background:#F7E8C3;color:#7A5A12}
+.badge.pause{background:#F3E2DE;color:#9C3A2B}
+.addr{font-size:14px;color:#3D4A4D;margin-top:7px}
+.contact{font-size:14px;color:#3D4A4D;margin-top:2px;word-break:break-all}
+.actions{display:flex;gap:8px;margin-top:13px}
+.btn{flex:1;text-align:center;font-size:14.5px;font-weight:700;text-decoration:none;
+  padding:10px 0;border-radius:9px;border:1.5px solid var(--teal);color:var(--teal);background:#fff}
+.btn.call{background:var(--teal);color:#fff}
+.btn:active{opacity:.75}
+.empty{text-align:center;color:var(--muted);font-size:15px;padding:56px 20px;line-height:1.7}
+.empty a{color:var(--verm);font-weight:700}
+.tip{display:block;text-align:center;margin-top:34px;padding:16px;border-radius:12px;
+  background:#FBEEE9;border-left:5px solid var(--verm);color:var(--ink);text-decoration:none}
+.tip b{color:var(--verm);font-size:16px}
+.tip span{display:block;font-size:13.5px;color:#3D4A4D;margin-top:3px}
+footer{margin-top:30px;font-size:12.5px;color:var(--muted);line-height:1.8;text-align:center}
+footer a{color:var(--teal)}
+@media(min-width:640px){h1{font-size:36px}.card{padding:18px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">오타와에 사는 한인 이웃을 위한</p>
+    <h1>오타와 한인 동네가이드</h1>
+    <div class="stripe"></div>
+    <p class="sub" id="sub">업소 정보를 불러오는 중이에요.</p>
+  </header>
+
+  <div class="controls">
+    <input class="search" id="q" type="search" placeholder="상호, 업종, 동네로 검색" autocomplete="off">
+    <div class="chips" id="cats"></div>
+    <div class="chips" id="regions"></div>
+  </div>
+
+  <p class="count" id="count"></p>
+  <main id="list"><div class="empty">불러오는 중이에요.</div></main>
+
+  <a class="tip" href="https://docs.google.com/spreadsheets/d/1YI9vUxNMevPJmILyWcPLXduqpjnhZS6ztO9d_aKHjtk/edit#gid=33" target="_blank" rel="noopener">
+    <b>✎ 신규·수정·폐업 제보</b>
+    <span>아는 업소가 있으면 알려주세요. 상호와 동네만 알아도 좋아요.</span>
+  </a>
+
+  <footer>
+    이웃이 함께 모으는 정보예요. 방문 전 전화로 한 번 확인해 주세요.<br>
+    전체 목록은 <a href="https://tinyurl.com/2dos6tnx" target="_blank" rel="noopener">업소록 스프레드시트</a>에서도 볼 수 있어요.
+  </footer>
+</div>
+
+<script>
+const SHEET_ID = "1YI9vUxNMevPJmILyWcPLXduqpjnhZS6ztO9d_aKHjtk";
+const CSV_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+  "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("모아보기");
+const CATEGORIES = ["전체","식당","마트·정육·반찬","미용","의료","부동산","교육","사진·공예","커뮤니티·종교","생활·수리"];
+const REGIONS = ["전체","카나타","올린즈","바헤이븐","니피언","도심","남부","오타와 전역"];
+
+let places = [], cat = "전체", region = "전체", query = "";
+
+function parseCSV(text){
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if (quoted){
+      if (ch === '"'){ if (text[i+1] === '"'){ cell += '"'; i++; } else quoted = false; }
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ','){ row.push(cell); cell = ""; }
+    else if (ch === '\n'){ row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== '\r') cell += ch;
+  }
+  if (cell !== "" || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function badgeClass(status){
+  if (status.includes("⏸")) return "pause";
+  if (status.includes("✅")) return "ok";
+  if (status.includes("🇰🇷")) return "kr";
+  return "chk";
+}
+function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function card(p){
+  const phone = (p.contact.match(/(\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})/) || [])[1];
+  const email = (p.contact.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0];
+  const mapQ = encodeURIComponent(p.name.replace(/\(구[^)]*\)/g,"").trim() + " " + p.addr + " Ottawa");
+  let actions = "";
+  if (phone) actions += `<a class="btn call" href="tel:${phone.replace(/[^\d]/g,"")}">전화 걸기</a>`;
+  else if (email) actions += `<a class="btn call" href="mailto:${esc(email)}">이메일 보내기</a>`;
+  actions += `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">지도에서 보기</a>`;
+  return `<article class="card">
+    <h2>${esc(p.name)}</h2>
+    <div class="meta">
+      <span class="tag">${esc(p.cat)}</span>
+      <span class="tag region">${esc(p.region)}</span>
+      ${p.status ? `<span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span>` : ""}
+    </div>
+    ${p.type ? `<p class="addr">${esc(p.type)}</p>` : ""}
+    ${p.addr ? `<p class="addr">${esc(p.addr)}</p>` : ""}
+    ${p.contact ? `<p class="contact">${esc(p.contact)}</p>` : ""}
+    <div class="actions">${actions}</div>
+  </article>`;
+}
+
+function render(){
+  const q = query.trim().toLowerCase();
+  const hits = places.filter(p =>
+    (cat === "전체" || p.cat === cat) &&
+    (region === "전체" || p.region === region) &&
+    (!q || (p.name + " " + p.type + " " + p.addr + " " + p.region + " " + p.cat).toLowerCase().includes(q))
+  );
+  document.getElementById("count").textContent =
+    hits.length === places.length ? `전체 ${places.length}곳` : `${hits.length}곳 찾았어요`;
+  document.getElementById("list").innerHTML = hits.length
+    ? hits.map(card).join("")
+    : `<div class="empty">찾는 업소가 없어요.<br>검색어를 바꾸거나, 아는 업소라면 <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=33" target="_blank" rel="noopener">제보</a>해 주세요.</div>`;
+}
+
+function chips(el, items, cls, get, set){
+  el.innerHTML = items.map(i =>
+    `<button class="chip ${cls} ${get() === i ? "on" : ""}" data-v="${esc(i)}">${esc(i)}</button>`).join("");
+  el.querySelectorAll(".chip").forEach(b => b.onclick = () => { set(b.dataset.v); drawChips(); render(); });
+}
+function drawChips(){
+  chips(document.getElementById("cats"), CATEGORIES, "", () => cat, v => cat = v);
+  chips(document.getElementById("regions"), REGIONS, "region", () => region, v => region = v);
+}
+document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
+drawChips();
+
+fetch(CSV_URL)
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(text => {
+    places = parseCSV(text).slice(2)
+      .filter(r => r[1] && r[1].trim())
+      .map(r => ({ region: r[0] || "", name: r[1] || "", cat: r[2] || "", type: r[3] || "",
+                   status: r[4] || "", addr: r[5] || "", contact: r[6] || "" }));
+    document.getElementById("sub").innerHTML =
+      `지금 <b>${places.length}곳</b>의 한인 업소가 등록돼 있어요. 카테고리나 동네로 골라보세요.`;
+    render();
+  })
+  .catch(() => {
+    document.getElementById("sub").textContent = "정보를 불러오지 못했어요.";
+    document.getElementById("list").innerHTML =
+      `<div class="empty">잠시 후 다시 열어보거나,<br><a href="https://tinyurl.com/2dos6tnx" target="_blank" rel="noopener">업소록 스프레드시트</a>에서 바로 봐주세요.</div>`;
+  });
+</script>
+</body>
+</html>
