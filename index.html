@@ -35,23 +35,29 @@ h1{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2
 .chip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
 .chip.region.on{background:var(--verm);border-color:var(--verm)}
 .count{font-size:13px;color:var(--muted);padding:14px 2px 4px}
-.card{background:#fff;border:1px solid var(--sand);border-radius:12px;padding:16px 18px;margin-top:12px}
-.card h2{font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-.tag{font-size:12px;font-weight:500;padding:2.5px 9px;border-radius:999px;background:var(--tint);color:var(--teal)}
-.tag.region{background:var(--stripe);color:var(--ink)}
-.badge{font-size:12px;font-weight:700;padding:2.5px 9px;border-radius:999px}
+.section{display:flex;align-items:baseline;gap:8px;margin:26px 2px 2px}
+.section h3{font-size:17px;font-weight:900;color:var(--teal);letter-spacing:-.01em}
+.section span{font-size:12.5px;color:var(--muted)}
+.row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--sand);
+  border-radius:12px;padding:13px 15px;margin-top:9px}
+.row .info{flex:1;min-width:0}
+.row h2{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.35;display:inline}
+.badge{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:999px;white-space:nowrap}
 .badge.ok{background:#E2EFE9;color:#14634A}
 .badge.kr{background:#E4EDF7;color:#2C5F8A}
 .badge.chk{background:#F7E8C3;color:#7A5A12}
 .badge.pause{background:#F3E2DE;color:#9C3A2B}
-.addr{font-size:14px;color:#3D4A4D;margin-top:7px}
-.contact{font-size:14px;color:#3D4A4D;margin-top:2px;word-break:break-all}
-.actions{display:flex;gap:8px;margin-top:13px}
-.btn{flex:1;text-align:center;font-size:14.5px;font-weight:700;text-decoration:none;
-  padding:10px 0;border-radius:9px;border:1.5px solid var(--teal);color:var(--teal);background:#fff}
+.sub2{font-size:13px;color:#3D4A4D;margin-top:3px;line-height:1.5}
+.sub2 .dim{color:var(--muted)}
+.actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.btn{font-size:13px;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap;
+  padding:7px 13px;border-radius:8px;border:1.5px solid var(--teal);color:var(--teal);background:#fff}
 .btn.call{background:var(--teal);color:#fff}
 .btn:active{opacity:.75}
+#topBtn{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--teal);color:#fff;font-size:19px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(15,76,76,.35);display:none;z-index:20}
 .empty{text-align:center;color:var(--muted);font-size:15px;padding:56px 20px;line-height:1.7}
 .empty a{color:var(--verm);font-weight:700}
 .tip{display:block;text-align:center;margin-top:34px;padding:16px;border-radius:12px;
@@ -60,7 +66,7 @@ h1{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2
 .tip span{display:block;font-size:13.5px;color:#3D4A4D;margin-top:3px}
 footer{margin-top:30px;font-size:12.5px;color:var(--muted);line-height:1.8;text-align:center}
 footer a{color:var(--teal)}
-@media(min-width:640px){h1{font-size:36px}.card{padding:18px 22px}}
+@media(min-width:640px){h1{font-size:36px}.row{padding:14px 18px}}
 </style>
 </head>
 <body>
@@ -92,6 +98,7 @@ footer a{color:var(--teal)}
   </footer>
 </div>
 
+<button id="topBtn" aria-label="맨 위로">↑</button>
 <script>
 const SHEET_ID = "1YI9vUxNMevPJmILyWcPLXduqpjnhZS6ztO9d_aKHjtk";
 const CSV_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
@@ -130,19 +137,17 @@ function card(p){
   const email = (p.contact.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0];
   const mapQ = encodeURIComponent(p.name.replace(/\(구[^)]*\)/g,"").trim() + " " + p.addr + " Ottawa");
   let actions = "";
-  if (phone) actions += `<a class="btn call" href="tel:${phone.replace(/[^\d]/g,"")}">전화 걸기</a>`;
-  else if (email) actions += `<a class="btn call" href="mailto:${esc(email)}">이메일 보내기</a>`;
-  actions += `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">지도에서 보기</a>`;
-  return `<article class="card">
-    <h2>${esc(p.name)}</h2>
-    <div class="meta">
-      <span class="tag">${esc(p.cat)}</span>
-      <span class="tag region">${esc(p.region)}</span>
-      ${p.status ? `<span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span>` : ""}
+  if (phone) actions += `<a class="btn call" href="tel:${phone.replace(/[^\d]/g,"")}">전화</a>`;
+  else if (email) actions += `<a class="btn call" href="mailto:${esc(email)}">이메일</a>`;
+  actions += `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">지도</a>`;
+  const line2 = [p.type, p.region].filter(Boolean).map(esc).join(" · ");
+  return `<article class="row">
+    <div class="info">
+      <h2>${esc(p.name)}</h2>${p.status ? `<span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span>` : ""}
+      ${line2 ? `<p class="sub2">${line2}</p>` : ""}
+      ${p.addr ? `<p class="sub2 dim">${esc(p.addr)}</p>` : ""}
+      ${p.contact ? `<p class="sub2 dim">${esc(p.contact)}</p>` : ""}
     </div>
-    ${p.type ? `<p class="addr">${esc(p.type)}</p>` : ""}
-    ${p.addr ? `<p class="addr">${esc(p.addr)}</p>` : ""}
-    ${p.contact ? `<p class="contact">${esc(p.contact)}</p>` : ""}
     <div class="actions">${actions}</div>
   </article>`;
 }
@@ -156,21 +161,39 @@ function render(){
   );
   document.getElementById("count").textContent =
     hits.length === places.length ? `전체 ${places.length}곳` : `${hits.length}곳 찾았어요`;
-  document.getElementById("list").innerHTML = hits.length
-    ? hits.map(card).join("")
-    : `<div class="empty">찾는 업소가 없어요.<br>검색어를 바꾸거나, 아는 업소라면 <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=33" target="_blank" rel="noopener">제보</a>해 주세요.</div>`;
+  if (!hits.length){
+    document.getElementById("list").innerHTML =
+      `<div class="empty">찾는 업소가 없어요.<br>검색어를 바꾸거나, 아는 업소라면 <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=33" target="_blank" rel="noopener">제보</a>해 주세요.</div>`;
+    return;
+  }
+  if (cat === "전체" && !q){
+    document.getElementById("list").innerHTML = CATEGORIES.slice(1).map(c => {
+      const items = hits.filter(p => p.cat === c);
+      if (!items.length) return "";
+      return `<div class="section"><h3>${esc(c)}</h3><span>${items.length}곳</span></div>` + items.map(card).join("");
+    }).join("");
+  } else {
+    document.getElementById("list").innerHTML = hits.map(card).join("");
+  }
 }
 
 function chips(el, items, cls, get, set){
-  el.innerHTML = items.map(i =>
-    `<button class="chip ${cls} ${get() === i ? "on" : ""}" data-v="${esc(i)}">${esc(i)}</button>`).join("");
+  el.innerHTML = items.map(i => {
+    const [v, label] = Array.isArray(i) ? i : [i, i];
+    return `<button class="chip ${cls} ${get() === v ? "on" : ""}" data-v="${esc(v)}">${esc(label)}</button>`;
+  }).join("");
   el.querySelectorAll(".chip").forEach(b => b.onclick = () => { set(b.dataset.v); drawChips(); render(); });
 }
 function drawChips(){
-  chips(document.getElementById("cats"), CATEGORIES, "", () => cat, v => cat = v);
+  const cats = CATEGORIES.map(c => places.length && c !== "전체"
+    ? [c, `${c} ${places.filter(p => p.cat === c).length}`] : c);
+  chips(document.getElementById("cats"), cats, "", () => cat, v => cat = v);
   chips(document.getElementById("regions"), REGIONS, "region", () => region, v => region = v);
 }
 document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
+const topBtn = document.getElementById("topBtn");
+addEventListener("scroll", () => topBtn.style.display = scrollY > 600 ? "block" : "none");
+topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 drawChips();
 
 fetch(CSV_URL)
@@ -182,6 +205,7 @@ fetch(CSV_URL)
                    status: r[4] || "", addr: r[5] || "", contact: r[6] || "" }));
     document.getElementById("sub").innerHTML =
       `지금 <b>${places.length}곳</b>의 한인 업소가 등록돼 있어요. 카테고리나 동네로 골라보세요.`;
+    drawChips();
     render();
   })
   .catch(() => {
