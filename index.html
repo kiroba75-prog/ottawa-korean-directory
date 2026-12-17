@@ -71,6 +71,10 @@ h1{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2
 .row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--sand);
   border-radius:12px;padding:13px 15px;margin-top:9px}
 .row .info{flex:1;min-width:0}
+.icon{flex:0 0 auto;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;font-size:20px;line-height:1}
+.intro{font-size:13.5px;color:#3D4A4D;margin-top:2px;line-height:1.5}
+.badge.region{background:#F2F0E9;color:#5C6B6E}
 .row h2{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.35;display:inline}
 .badge{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11px;font-weight:700;
   padding:2px 8px;border-radius:999px;white-space:nowrap}
@@ -161,6 +165,11 @@ if (CATEGORIES.includes(params.get("cat"))) cat = params.get("cat");
 if (REGIONS.includes(params.get("area"))) region = params.get("area");
 if (params.get("q")) query = params.get("q");
 if (!params.toString()) openGroups.add("식당"); // 첫 방문: 최다 카테고리 기본 펼침
+const CAT_ICON = {
+  "식당":["🍜","#F7E8DF"], "마트·정육·반찬":["🛒","#E6F0E2"], "미용":["✂️","#F7E7EF"],
+  "의료":["🏥","#E4EDF7"], "부동산":["🏠","#E9EAF5"], "교육":["📚","#FAF0DC"],
+  "사진·공예":["📷","#F0E9F7"], "커뮤니티·종교":["⛪","#E3EFEE"], "생활·수리":["🔧","#ECEEF0"]
+};
 const POPULAR = ["스시", "치과", "미용", "부동산", "태권도", "카페", "마트"];
 
 function syncURL(){
@@ -207,14 +216,16 @@ function card(p){
   else if (email) actions += `<a class="btn call" href="mailto:${esc(email)}">이메일</a>`;
   if (!/매장 없음|가상/.test(p.addr))
     actions += `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">지도</a>`;
-  const line2 = [p.type, p.region].filter(Boolean).map(esc).join(" · ");
+  const [icon, iconBg] = CAT_ICON[p.cat] || ["📍", "#F2F0E9"];
+  const title = p.kname && !p.name.includes(p.kname) ? `${p.kname} · ${p.name}` : p.name;
   const contactLine = email ? esc(email) : "";
   const addrHtml = p.addr
     ? `<span class="addr" data-copy="${esc(p.addr)}" title="탭하면 주소 복사">${esc(p.addr)}</span>` : "";
   return `<article class="row ${paused ? "pause" : ""}">
+    <div class="icon" style="background:${iconBg}" aria-hidden="true">${icon}</div>
     <div class="info">
-      <h2>${esc(p.name)}</h2>${p.status ? `<span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span>` : ""}
-      ${line2 ? `<p class="sub2">${line2}</p>` : ""}
+      <h2>${esc(title)}</h2>${p.status ? `<span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span>` : ""}${p.region ? `<span class="badge region">${esc(p.region)}</span>` : ""}
+      ${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ""}
       ${p.addr || contactLine ? `<p class="sub2 dim">${addrHtml}${p.addr && contactLine ? " · " : ""}${contactLine}</p>` : ""}
       <button class="morebtn" type="button">⋯ 더보기</button>
       <div class="more"><a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=33" target="_blank" rel="noopener">✎ 수정 제보</a></div>
@@ -231,10 +242,10 @@ function choseong(s){
 }
 function matches(p, q){
   if (!q) return true;
-  const hay = (p.name + " " + p.type + " " + p.addr + " " + p.region + " " + p.cat).toLowerCase();
+  const hay = (p.name + " " + p.kname + " " + p.intro + " " + p.type + " " + p.addr + " " + p.region + " " + p.cat).toLowerCase();
   const flat = s => s.replace(/[\s·\-()]/g, "");
   if (hay.includes(q) || flat(hay).includes(flat(q))) return true;
-  if (/^[ㄱ-ㅎ]+$/.test(q) && choseong(p.name).replace(/\s/g, "").includes(q)) return true;
+  if (/^[ㄱ-ㅎ]+$/.test(q) && (choseong(p.name) + choseong(p.kname)).replace(/\s/g, "").includes(q)) return true;
   return false;
 }
 
@@ -369,7 +380,7 @@ fetch(CSV_URL)
     places = parseCSV(text).slice(2)
       .filter(r => r[1] && r[1].trim())
       .map(r => ({ region: r[0] || "", name: r[1] || "", cat: r[2] || "", type: r[3] || "",
-                   status: r[4] || "", addr: r[5] || "", contact: r[6] || "" }));
+                   status: r[4] || "", addr: r[5] || "", contact: r[6] || "", kname: r[7] || "", intro: r[8] || "" }));
     document.getElementById("sub").innerHTML =
       `지금 <b>${places.length}곳</b>의 한인 업소가 등록돼 있어요. 카테고리나 동네로 골라보세요.`;
     drawChips();
