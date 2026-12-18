@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오타와 한인 동네가이드</title>
+<meta name="description" content="오타와에 사는 한인 이웃을 위한 업소 안내. 식당, 마트, 미용, 의료, 부동산, 교육 등 한인 업소를 지역별로 찾아보세요.">
+<meta property="og:title" content="오타와 한인 동네가이드">
+<meta property="og:description" content="오타와 한인 업소 96곳. 식당·마트·미용·의료·부동산·교육을 동네별로 찾아보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ottawa-korean.netlify.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0F4C4C; --verm:#C73E2C; --paper:#FBFAF7; --ink:#1F2A2E;
+  --sand:#E3DED2; --tint:#E6EFEF; --muted:#5C6B6E; --stripe:#F2F0E9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans KR",sans-serif;background:var(--paper);color:var(--ink);
+  -webkit-font-smoothing:antialiased;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
+header{padding:34px 0 0}
+.eyebrow{font-size:13px;color:var(--muted)}
+h1{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2px 0 12px}
+.stripe{height:5px;background:var(--verm);border-radius:2px;margin-bottom:14px}
+.sub{font-size:14px;color:var(--muted)}
+.sub b{color:var(--teal)}
+.visits{font-size:13px;color:var(--muted);margin-top:5px}
+.controls{position:sticky;top:0;background:var(--paper);padding:14px 0 10px;z-index:10;
+  border-bottom:1px solid var(--sand)}
+.controls.slim{padding:8px 0 6px}
+.controls.slim .search{padding:8px 14px;font-size:15px}
+.controls.slim #regions,.controls.slim #popular{display:none}
+.searchwrap{position:relative}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 42px 12px 14px;border:1.5px solid var(--sand);
+  border-radius:10px;background:#fff;color:var(--ink);outline:none}
+.search:focus{border-color:var(--teal)}
+.clearq{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;
+  border:none;background:none;font-size:17px;color:var(--muted);cursor:pointer;display:none}
+.summary{display:none;align-items:center;gap:9px;margin-top:9px;padding:8px 12px;border-radius:9px;
+  background:var(--tint);font-size:13.5px;font-weight:700;color:var(--teal)}
+.summary.show{display:flex}
+.summary .sp{flex:1}
+.summary button{font:inherit;font-size:12.5px;font-weight:700;color:var(--verm);background:#fff;
+  border:1.5px solid var(--verm);border-radius:999px;padding:4px 11px;cursor:pointer;min-height:32px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 2px 2px}
+.chips .lab{flex:0 0 100%;font-size:12px;color:var(--muted);font-weight:700}
+#popular{padding-top:8px}
+#popular .chip{border-style:dashed;color:var(--teal)}
+.chip{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:500;padding:6px 13px;border-radius:999px;
+  border:1.5px solid var(--sand);background:#fff;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.chip.region.on{background:var(--verm);border-color:var(--verm)}
+.chip.zero{opacity:.4}
+.count{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:14px 2px 4px}
+.count .sp{flex:1}
+.mini{font:inherit;font-size:12.5px;font-weight:700;color:var(--teal);background:none;border:none;
+  cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+.share{font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--verm);border:none;
+  border-radius:999px;padding:8px 16px;cursor:pointer;min-height:38px}
+.section{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;cursor:pointer;
+  background:#fff;border:1px solid var(--sand);border-radius:12px;padding:15px 17px;margin-top:11px}
+.section.open{position:sticky;top:var(--controls-h,150px);z-index:5;box-shadow:0 4px 12px rgba(31,42,46,.10)}
+.section h3{font-size:17px;font-weight:900;color:var(--teal);letter-spacing:-.01em}
+.section span{font-size:12.5px;color:var(--muted)}
+.section .chev{margin-left:auto;color:var(--muted);font-size:15px}
+.group{display:none}
+.group.open{display:block}
+.row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--sand);
+  border-radius:12px;padding:13px 15px;margin-top:9px}
+.row .info{flex:1;min-width:0}
+.icon{flex:0 0 auto;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;font-size:20px;line-height:1}
+.intro{font-size:13.5px;color:#3D4A4D;margin-top:2px;line-height:1.5}
+.badge.region{background:#F2F0E9;color:#5C6B6E}
+.row h2{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.35;display:inline}
+.badge{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#E2EFE9;color:#14634A}
+.badge.kr{background:#E4EDF7;color:#2C5F8A}
+.badge.chk{background:none;color:#A8AFB3;font-weight:500;padding:2px 0}
+.badge.pause{background:#F3E2DE;color:#9C3A2B}
+.row.pause{opacity:.55;filter:saturate(.4)}
+.sub2{font-size:13px;color:#3D4A4D;margin-top:3px;line-height:1.5}
+.sub2.dim{color:var(--muted)}
+.addr{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.addr.copied{color:var(--teal);font-weight:700;text-decoration:none}
+.morebtn{font:inherit;font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;
+  padding:6px 2px;min-height:32px}
+.more{display:none;font-size:12.5px;padding:2px 0 4px}
+.more.open{display:block}
+.more a{color:var(--teal);font-weight:700}
+.actions{display:flex;gap:7px;flex:0 0 auto;align-self:center}
+.btn{display:flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;font-size:13.5px;font-weight:700;
+  text-decoration:none;text-align:center;white-space:nowrap;
+  padding:8px 15px;border-radius:9px;border:1.5px solid var(--teal);color:var(--teal);background:#fff}
+.btn.call{background:var(--teal);color:#fff}
+.btn.disabled{background:#E8E6DF;border-color:#D8D4C8;color:#9AA0A3;pointer-events:none}
+.btn:active{opacity:.75}
+iframe[src*="netlify"],div[class*="netlify-badge"],a[href*="netlify.com"][class*="badge"]{display:none!important}
+#topBtn{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--teal);color:#fff;font-size:19px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(15,76,76,.35);display:none;z-index:20}
+.empty{text-align:center;color:var(--muted);font-size:15px;padding:56px 20px;line-height:1.7}
+.empty a{color:var(--verm);font-weight:700}
+.tip{display:block;text-align:center;margin-top:34px;padding:16px;border-radius:12px;
+  background:#FBEEE9;border-left:5px solid var(--verm);color:var(--ink);text-decoration:none}
+.tip b{color:var(--verm);font-size:16px}
+.tip span{display:block;font-size:13.5px;color:#3D4A4D;margin-top:3px}
+footer{margin-top:30px;font-size:12.5px;color:var(--muted);line-height:1.8;text-align:center}
+footer a{color:var(--teal)}
+@media(min-width:640px){h1{font-size:36px}.row{padding:14px 18px}}
+.searchbar{display:flex;gap:8px}
+.searchbar .searchwrap{flex:1;min-width:0}
+.controls.slim .search{padding-right:42px}
+#viewToggle{flex:none;min-height:44px;padding:0 14px;border:none;border-radius:10px;
+  font:inherit;font-size:14px;font-weight:700;background:var(--teal);color:#fff;cursor:pointer}
+#viewToggle:disabled{opacity:.65;cursor:wait}
+#viewToggle:active{opacity:.8}
+#summaryText,.row .info{overflow-wrap:anywhere}
+.summary button{flex:none}
+.count{flex-wrap:wrap}
+#mapCat{max-width:100%;font:inherit;font-weight:700;color:var(--teal);background:#fff;
+  border:1px solid var(--sand);border-radius:9px;padding:8px;cursor:pointer;min-height:38px}
+#mapView{position:relative;isolation:isolate;margin-top:8px}
+#map{width:100%;height:70vh;height:70svh;min-height:300px;max-height:680px;overflow:hidden;
+  background:var(--tint);border:1px solid var(--sand);border-radius:12px;font-family:inherit}
+#mapNotice{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1001;
+  width:max-content;max-width:85%;padding:12px 16px;border-radius:10px;background:var(--paper);
+  color:var(--teal);font-size:14px;font-weight:700;text-align:center;pointer-events:none}
+#mapNotice:empty{display:none}
+.pin span{display:grid;place-items:center;width:100%;height:100%;transform:rotate(-45deg);
+  background:var(--verm);border:2px solid #fff;border-radius:50% 50% 50% 0;box-shadow:0 1px 5px #0005}
+.pin.shared span{background:var(--teal)}
+.pin b{transform:rotate(45deg);color:#fff;font-size:13px}
+.pin b:empty{width:8px;height:8px;border-radius:50%;background:#fff}
+.map-card{font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;white-space:normal}
+.map-card+.map-card{margin-top:12px;padding-top:12px;border-top:1px solid var(--sand)}
+.map-card h2{font-size:16px;color:var(--teal);margin:3px 8px 4px 0}
+.map-card .actions{margin-top:10px;flex-wrap:wrap}
+#map .btn{color:var(--teal);padding:7px 12px}
+#map .btn.call{color:#fff}
+#map .btn.disabled{color:var(--muted)}
+@media(max-width:420px){
+  #viewToggle{padding:0 10px}
+  .count{gap:6px}
+  .share{padding:8px 10px}
+  #mapCat{max-width:108px;padding:7px 3px}
+}
+@media(max-width:370px){
+  .row{flex-wrap:wrap;gap:8px}
+  .row .info{min-width:55%}
+  .row .actions{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">오타와에 사는 한인 이웃을 위한</p>
+    <h1>오타와 한인 동네가이드</h1>
+    <div class="stripe"></div>
+    <p class="sub" id="sub">업소 정보를 불러오는 중이에요.</p>
+  </header>
+
+  <div class="controls">
+    <div class="searchbar">
+      <div class="searchwrap">
+        <input class="search" id="q" type="search" placeholder="상호·업종·권역 검색 (예: 스시, 바헤이븐, dental)" autocomplete="off">
+        <button class="clearq" id="clearQ" aria-label="검색어 지우기">✕</button>
+      </div>
+      <button id="viewToggle" type="button" aria-controls="list mapView" disabled>🗺️ 지도 보기</button>
+    </div>
+    <div class="chips" id="popular"></div>
+    <div class="chips" id="regions"></div>
+    <div class="summary" id="summary"><span id="summaryText"></span><span class="sp"></span>
+      <button id="clearAll">전체 해제</button></div>
+  </div>
+
+  <div class="count"><span id="count"></span><span class="sp"></span>
+    <select id="mapCat" aria-label="카테고리" hidden></select>
+    <button class="mini" id="toggleAll" style="display:none">모두 펼치기</button>
+    <button class="share" id="copyLink">🔗 공유</button></div>
+  <main id="list"><div class="empty">불러오는 중이에요.</div></main>
+  <main id="mapView" hidden>
+    <div id="map" role="region" aria-label="오타와 한인 업소 지도"></div>
+    <div id="mapNotice" role="status"></div>
+  </main>
+
+  <a class="tip" href="https://tinyurl.com/264y6vzp" target="_blank" rel="noopener">
+    <b>✎ 신규·수정·폐업 제보</b>
+    <span>아는 업소가 있으면 알려주세요. 상호와 동네만 알아도 좋아요.</span>
+  </a>
+
+  <footer>
+    이웃이 함께 모으는 정보예요. 방문 전 전화로 한 번 확인해 주세요.<br>
+    전체 목록은 <a href="https://tinyurl.com/2dos6tnx" target="_blank" rel="noopener">업소록 스프레드시트</a>에서도 볼 수 있어요.
+  </footer>
+</div>
+
+<button id="topBtn" aria-label="맨 위로">↑</button>
+<script>
+const SHEET_ID = "1YI9vUxNMevPJmILyWcPLXduqpjnhZS6ztO9d_aKHjtk";
+const CSV_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+  "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("모아보기");
+const CATEGORIES = ["전체","식당","마트·정육·반찬","미용","의료","부동산","교육","사진·공예","커뮤니티·종교","생활·수리"];
+const REGIONS = ["전체","카나타","올린즈","바헤이븐","니피언","도심","남부","오타와 전역"];
+
+const COORDS = {
+  "Manotick Shoe Repair|5558 Manotick Main St": [45.2243, -75.6831],
+  "The Dadam|140 Thad Johnson Private": [45.32516, -75.65432],
+  "오타와 한글학교|920 Parkhaven Ave": [45.36286, -75.77688],
+  "오타와한인장로교회 (Ottawa Korean Presbyterian Church)|10 Chesterton Dr": [45.35291, -75.72995],
+  "Alirang|1485 Merivale Rd, Nepean, ON K2E 5P3": [45.35949, -75.73547],
+  "Larkspur Dental|58 Larkspur Dr, Nepean, ON K2H 6L1": [45.32783, -75.81683],
+  "Naru|1896 Prince of Wales Dr": [45.35361, -75.70525],
+  "오타와 한국 순교성인 천주교회 (Holy Korean Martyrs Parish)|20 Fairmont Ave": [45.40382, -75.72365],
+  "Akira Back Ottawa|1 Rideau St": [45.42502, -75.69523],
+  "Chungchun Rice Dog|725 Exhibition Way": [45.39938, -75.68496],
+  "Daldongnae Korean BBQ|25 York St": [45.42789, -75.6941],
+  "Daniel Park (다니엘 박 리얼터)|14 Chamberlain Ave #101": [45.40787, -75.69195],
+  "Dr. Joonyoung Ji Sleep Dentistry|265 Carling Ave #100": [45.40122, -75.70029],
+  "GoGiYa|155 Bank St": [45.41891, -75.6992],
+  "GoJo Sushi 'n' Poke (구 GoGiYa Sushi 'N' Poké)|504 Bank St, Ottawa, ON K2P 1Z4": [45.4103, -75.69268],
+  "Hanabi Japanese Cuisine|434 Bank St, Ottawa, ON K2P 1Y8": [45.41221, -75.69382],
+  "Hanyang Jokbal|132 Bank St": [45.4192, -75.69981],
+  "Hasami Salon|350 Preston St": [45.40206, -75.71064],
+  "In’s Kitchen|1-65 Templeton St, Ottawa, ON K1N 7P7": [45.42229, -75.67467],
+  "JnJ Bakery Cafe|62 Barrette St": [45.4394, -75.67478],
+  "Jumak Korean Kitchen and Pub|151C Second Ave, Ottawa, ON K1S 2H6": [45.40361, -75.6894],
+  "K, Let’s Eat|449 Preston St, Ottawa, ON K1S 4N5": [45.39901, -75.70819],
+  "Kimbap Ottawa|121 Bank St": [45.41965, -75.69982],
+  "Kitchen Maroo|281 Kent St, Ottawa, ON K2P 2A3": [45.41506, -75.69879],
+  "Kochu|266 Preston St, Ottawa, ON K1R 7R5": [45.4043, -75.71192],
+  "Korean House|785 Somerset St W, Ottawa, ON K1R 6R3": [45.40985, -75.71022],
+  "Korean Mother’s Meals|260 Armstrong St, Ottawa, ON K1Y 2W6": [45.40148, -75.7312],
+  "Koreana|711 Somerset St W, Ottawa, ON K1R 6P5": [45.41089, -75.70743],
+  "Maht Korean Cuisine|726 Somerset St W, Ottawa, ON K1R 6P8": [45.41035, -75.70787],
+  "Maison Noi · Haesol|111 Sherwood Dr": [45.39629, -75.71336],
+  "Moonok Reed · RE/MAX Hallmark|610 Bronson Ave": [45.40398, -75.70182],
+  "MuGoongHwa Garden|376 Rideau St": [45.42978, -75.68289],
+  "On Rice|248 Kent St, Ottawa, ON K2P 2A1": [45.41603, -75.70002],
+  "Phoenix Taekwondo Martial Arts Academy|800 Industrial Ave": [45.40776, -75.63449],
+  "Rice & Roll|234 Queen St": [45.42, -75.70149],
+  "Sapporo Sushi Ottawa|1671 Carling Ave, Ottawa, ON K2A 1C4": [45.37971, -75.74933],
+  "Seoul Mart|22 Pretoria Ave": [45.41029, -75.68528],
+  "Shannel Hair Design|434 Rideau St": [45.43059, -75.68102],
+  "Sharpfle Waffle|111 York St": [45.42932, -75.69084],
+  "Sushi Fresh|48 ByWard Market Square": [45.4274, -75.69273],
+  "Table 85|1202 Bank St, Ottawa, ON K1S 0W8": [45.3916, -75.68131],
+  "Table Sodam|1200 Bank St, Ottawa, ON K1S 3Y1": [45.39164, -75.68138],
+  "Tae E. Lee Taekwondo (Carling 본관)|1300 Carling Ave": [45.38571, -75.73407],
+  "WestEnd Smiles Drs Frank Lee and Jae Park|1749 Carling Ave, Ottawa, ON K2A 1C8": [45.37816, -75.75293],
+  "바헤이븐 한글학교 · The Ottawa Korean School (TOKS)|440 Longfields Dr., Nepean, ON K2J 4T1": [45.28398, -75.73975],
+  "오타와한인교회 (Ottawa Korean Community Church)|3013 Jockvale Rd": [45.27254, -75.75881],
+  "Barrhaven EndoDocs · Dr. Helena Lim|3120 Woodroffe Ave": [45.28127, -75.72225],
+  "Christian Counselling Ottawa · Bosook Kang|804 Greenbank Rd, Ottawa, ON K2J 1A2": [45.28719, -75.75694],
+  "Sarah & Tom Ottawa 한국어 수업|367 Bank St, Ottawa": [45.414, -75.69501],
+  "Chapel Hill Dental · Kijoo Kim|3400 Innes Rd": [45.44625, -75.52746],
+  "Seoul Medi Spa & Hair|6654 Notre Dame St": [45.46455, -75.53678],
+  "Sora Han, Realtor® (소라 한 리얼터)|2131 St. Joseph Blvd": [45.46675, -75.53497],
+  "European Auto Care Body Shop|240 Westbrook Rd, Ottawa, ON K0A 1L0": [45.27205, -75.96196],
+  "ROK's Sushi & Poke|4456 Limebank Rd, Unit 12, Ottawa, ON K1V 2N8": [45.28701, -75.67196],
+  "OK Mart|1508 Merivale Rd, Unit 17": [45.35725, -75.7381],
+  "Pelicana Chicken|1508 Merivale Rd #17, Ottawa, ON K2G 3J6": [45.35725, -75.7381],
+  "Raon Kitchen|65 Bentley Ave #6, Nepean, ON K2E 8B4": [45.33434, -75.71721],
+  "Tokyo Crispy|1600 Merivale Rd, Unit 15, Ottawa, ON K2G 5J8": [45.34904, -75.73331],
+  "주캐나다 한국문화원|150 Elgin St, Unit 101": [45.42018, -75.69342],
+  "Bravella Health · Sophia Park McKenna|1335 Carling Ave, Suite 212": [45.38578, -75.73606],
+  "Dakgogi|280 Elgin St, Apartment 3, Ottawa, ON K2P 1M2": [45.41733, -75.69016],
+  "Daldongnae Korean BBQ|610 Somerset St W 1st floor, Ottawa, ON K1R 5K4": [45.412, -75.70408],
+  "MJ Poke & Roll|34 McArthur Ave, Unit 1": [45.43068, -75.66715],
+  "SangEun Cho Ottawa Realtor (조상은 리얼터 · RE/MAX)|2255 Carling Ave Ste 101": [45.36886, -75.77473],
+  "Dakgogi (구 The Fry)|80 Marketplace Ave, Unit J6, Ottawa, ON K2J 5G3": [45.27037, -75.74227],
+  "Eye Level Learning Centre of Barrhaven|1 Tartan Dr, Unit 7": [45.27001, -75.75393],
+  "HARU SUSHI|652 Flagstaff Dr, Unit 1, Ottawa, ON K2J 7J6": [45.24775, -75.76126],
+  "Magicuts (Strandherd)|4285 Strandherd Dr, Unit 10, Nepean, ON K2J 6E5": [45.26965, -75.78256],
+  "Mosaic Christian Fellowship|3013 Jockvale Rd · 일요일 16:10": [45.27254, -75.75881],
+  "Terra Flowers & Flavours|220 Kennevale Dr, Unit 102/103, Barrhaven, Ottawa, ON K2J 6B6": [45.26506, -75.77674],
+  "Hello Sushi Man|3885 Innes Rd, B1, Orléans, Ottawa, ON K1C 1T1": [45.45389, -75.51114],
+  "OKOGO|2208 St Joseph Blvd, Unit 107, Orléans, Ottawa, ON K1C 1E8": [45.4671, -75.53272],
+  "Chungchun Rice Dog|300 Earl Grey Dr, Unit A10B, Kanata, Ottawa, ON K2T 1C1": [45.31214, -75.9156],
+  "Hello Sushi Man|474 Hazeldean Rd, Unit 8, Ottawa, ON (Kanata)": [45.2973, -75.88773],
+  "Maki Sushi + Poke|5754 Hazeldean Rd, Unit 6, Stittsville, Ottawa, ON K2S 2R1": [45.28141, -75.91351],
+  "OKOGO|471 Terry Fox Dr, Unit 70, Kanata, Ottawa, ON K2T 0A3": [45.31242, -75.93404]
+};
+
+let places = [], cat = "전체", region = "전체", query = "";
+const openGroups = new Set();
+const params = new URLSearchParams(location.search);
+if (CATEGORIES.includes(params.get("cat"))) cat = params.get("cat");
+if (REGIONS.includes(params.get("area"))) region = params.get("area");
+if (params.get("q")) query = params.get("q");
+if (!params.toString()) openGroups.add("식당"); // 첫 방문: 최다 카테고리 기본 펼침
+const CAT_ICON = {
+  "식당":["🍜","#F7E8DF"], "마트·정육·반찬":["🛒","#E6F0E2"], "미용":["✂️","#F7E7EF"],
+  "의료":["🏥","#E4EDF7"], "부동산":["🏠","#E9EAF5"], "교육":["📚","#FAF0DC"],
+  "사진·공예":["📷","#F0E9F7"], "커뮤니티·종교":["⛪","#E3EFEE"], "생활·수리":["🔧","#ECEEF0"]
+};
+const POPULAR = ["스시", "치과", "미용", "부동산", "태권도", "카페", "마트"];
+
+function syncURL(){
+  const p = new URLSearchParams();
+  if (cat !== "전체") p.set("cat", cat);
+  if (region !== "전체") p.set("area", region);
+  if (query.trim()) p.set("q", query.trim());
+  history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
+}
+
+function parseCSV(text){
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if (quoted){
+      if (ch === '"'){ if (text[i+1] === '"'){ cell += '"'; i++; } else quoted = false; }
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ','){ row.push(cell); cell = ""; }
+    else if (ch === '\n'){ row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== '\r') cell += ch;
+  }
+  if (cell !== "" || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function badgeClass(status){
+  if (status.includes("⏸")) return "pause";
+  if (status.includes("✅")) return "ok";
+  if (status.includes("🇰🇷")) return "kr";
+  return "chk";
+}
+function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function placeTitle(p){
+  return p.kname && !p.name.includes(p.kname) ? `${p.kname} · ${p.name}` : p.name;
+}
+
+function placeInfo(p, onMap = false){
+  const paused = p.status.includes("⏸");
+  const phone = (p.contact.match(/(\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})/) || [])[1];
+  const email = (p.contact.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0];
+  const mapQ = encodeURIComponent(p.name.replace(/\(구[^)]*\)/g,"").trim() + " " + p.addr + " Ottawa");
+  let actions = "";
+  if (phone) actions += paused
+    ? `<span class="btn disabled" aria-disabled="true">전화</span>`
+    : `<a class="btn call" href="tel:${phone.replace(/[^\d]/g,"")}">전화</a>`;
+  else if (email && !onMap) actions += `<a class="btn call" href="mailto:${esc(email)}">이메일</a>`;
+  if (!/매장 없음|가상/.test(p.addr))
+    actions += `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">${onMap ? "구글 지도" : "지도"}</a>`;
+  const title = placeTitle(p);
+  return {title, paused, email, actions};
+}
+
+function card(p){
+  const {title, paused, email, actions} = placeInfo(p);
+  const [icon, iconBg] = CAT_ICON[p.cat] || ["📍", "#F2F0E9"];
+  const contactLine = email ? esc(email) : "";
+  const addrHtml = p.addr
+    ? `<span class="addr" data-copy="${esc(p.addr)}" title="탭하면 주소 복사">${esc(p.addr)}</span>` : "";
+  return `<article class="row ${paused ? "pause" : ""}">
+    <div class="icon" style="background:${iconBg}" aria-hidden="true">${icon}</div>
+    <div class="info">
+      <h2>${esc(title)}</h2>${p.status ? `<span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span>` : ""}${p.region ? `<span class="badge region">${esc(p.region)}</span>` : ""}
+      ${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ""}
+      ${p.addr || contactLine ? `<p class="sub2 dim">${addrHtml}${p.addr && contactLine ? " · " : ""}${contactLine}</p>` : ""}
+      <button class="morebtn" type="button">⋯ 더보기</button>
+      <div class="more"><a href="https://tinyurl.com/264y6vzp" target="_blank" rel="noopener">✎ 수정 제보</a></div>
+    </div>
+    <div class="actions">${actions}</div>
+  </article>`;
+}
+const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+function choseong(s){
+  return [...s].map(ch => {
+    const c = ch.charCodeAt(0) - 0xAC00;
+    return c >= 0 && c < 11172 ? CHO[Math.floor(c / 588)] : ch;
+  }).join("");
+}
+function matches(p, q){
+  if (!q) return true;
+  const hay = (p.name + " " + p.kname + " " + p.intro + " " + p.type + " " + p.addr + " " + p.region + " " + p.cat).toLowerCase();
+  const flat = s => s.replace(/[\s·\-()]/g, "");
+  if (hay.includes(q) || flat(hay).includes(flat(q))) return true;
+  if (/^[ㄱ-ㅎ]+$/.test(q) && (choseong(p.name) + choseong(p.kname)).replace(/\s/g, "").includes(q)) return true;
+  return false;
+}
+
+function statusRank(s){
+  if (s.includes("✅")) return 0;
+  if (s.includes("🇰🇷")) return 1;
+  if (s.includes("⏸")) return 3;
+  return 2;
+}
+const viewToggle = document.getElementById("viewToggle");
+const mapView = document.getElementById("mapView");
+const mapCat = document.getElementById("mapCat");
+const mapNotice = document.getElementById("mapNotice");
+let leafletReady, map, pins;
+
+for (const c of CATEGORIES) mapCat.add(new Option(c === "전체" ? "전체 업종" : c, c));
+mapCat.onchange = () => { cat = mapCat.value; drawChips(); render(); };
+
+function loadLeaflet(){
+  const base = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.";
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = base + "css";
+  css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+  const js = document.createElement("script");
+  js.src = base + "js";
+  js.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+  return Promise.all([css, js].map(el => new Promise((resolve, reject) => {
+    el.crossOrigin = "anonymous";
+    el.onload = resolve;
+    el.onerror = reject;
+    document.head.append(el);
+  }))).catch(err => {
+    css.remove();
+    js.remove();
+    throw err;
+  });
+}
+
+viewToggle.onclick = async () => {
+  const show = mapView.hidden;
+  mapView.hidden = mapCat.hidden = !show;
+  document.getElementById("list").hidden = show;
+  viewToggle.textContent = show ? "📋 목록 보기" : "🗺️ 지도 보기";
+  render();
+  if (show || scrollY > 320) scrollTo({top:document.querySelector("header").offsetHeight});
+  if (!show || map) return;
+  mapNotice.textContent = "지도를 불러오는 중이에요.";
+  try {
+    if (!leafletReady) leafletReady = loadLeaflet();
+    await leafletReady;
+  } catch {
+    leafletReady = null;
+    mapNotice.textContent = "지도를 불러오지 못했어요. 목록으로 돌아가 다시 시도해 주세요.";
+    return;
+  }
+  // 로딩 중 화면을 전환하거나 필터를 바꿔도 최신 결과만 표시합니다.
+  if (mapView.hidden || map) return;
+  map = L.map("map");
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+  }).addTo(map);
+  pins = L.layerGroup().addTo(map);
+  render();
+};
+
+function popupCard(p){
+  const {title, paused, actions} = placeInfo(p, true);
+  return `<div class="map-card">
+    ${esc(p.cat)}${paused ? `<span class="badge pause">${esc(p.status)}</span>` : ""}
+    <h2>${esc(title)}</h2>
+    <div>${esc(p.addr)}</div>
+    <div class="actions">${actions}</div>
+  </div>`;
+}
+
+function renderMap(hits){
+  map.invalidateSize({pan:false});
+  map.closePopup();
+  pins.clearLayers();
+  // 같은 위치의 업소는 하나의 팝업에 모아 핀이 서로 가리지 않게 합니다.
+  const spots = new Map();
+  let shown = 0;
+  for (const p of hits){
+    const pos = COORDS[p.name.trim() + "|" + p.addr.trim()];
+    if (!pos) continue;
+    const key = pos.join(",");
+    if (!spots.has(key)) spots.set(key, {pos, items:[]});
+    spots.get(key).items.push(p);
+    shown++;
+  }
+  document.getElementById("count").textContent = `${hits.length}곳 중 ${shown}곳 표시`;
+  mapNotice.textContent = shown ? "" : hits.length
+    ? "위치 정보가 없어요. 목록에서 확인해 주세요." : "조건에 맞는 업소가 없어요.";
+  const bounds = [];
+  for (const {pos, items} of spots.values()){
+    const shared = items.length > 1;
+    const icon = L.divIcon({
+      className:shared ? "pin shared" : "pin",
+      html:`<span><b>${shared ? items.length : ""}</b></span>`,
+      iconSize:[24,24], iconAnchor:[12,28], popupAnchor:[0,-25]
+    });
+    const title = items.map(placeTitle).join(" · ");
+    L.marker(pos, {icon, title, riseOnHover:true})
+      .bindPopup(() => items.map(popupCard).join(""), {
+        maxWidth:Math.min(280, map.getSize().x - 62),
+        maxHeight:Math.min(360, map.getSize().y - 110)
+      }).addTo(pins);
+    bounds.push(pos);
+  }
+  if (bounds.length) map.fitBounds(bounds, {padding:[28,36], maxZoom:16, animate:false});
+  else map.setView([45.36,-75.72], 10, {animate:false});
+}
+
+function render(){
+  syncURL();
+  const q = query.trim().toLowerCase();
+  const hits = places.filter(p =>
+    (cat === "전체" || p.cat === cat) &&
+    (region === "전체" || p.region === region) &&
+    matches(p, q)
+  ).sort((a, b) => statusRank(a.status) - statusRank(b.status) || a.name.localeCompare(b.name, "ko"));
+  document.getElementById("count").textContent =
+    hits.length === places.length ? `전체 ${places.length}곳` : `${hits.length}곳 찾았어요`;
+  document.getElementById("clearQ").style.display = query ? "block" : "none";
+  const parts = [];
+  if (cat !== "전체") parts.push(cat);
+  if (region !== "전체") parts.push(region);
+  if (q) parts.push(`"${query.trim()}"`);
+  const summary = document.getElementById("summary");
+  summary.classList.toggle("show", parts.length > 0);
+  document.getElementById("summaryText").textContent =
+    parts.length ? `${parts.join(" · ")} · ${hits.length}곳` : "";
+  const grouped = cat === "전체" && !q;
+  const toggle = document.getElementById("toggleAll");
+  toggle.style.display = mapView.hidden && grouped && hits.length ? "" : "none";
+  toggle.textContent = CATEGORIES.slice(1).every(c => openGroups.has(c)) ? "모두 접기" : "모두 펼치기";
+  setControlsH();
+  if (!mapView.hidden){
+    if (map) renderMap(hits);
+    return;
+  }
+  if (!hits.length){
+    document.getElementById("list").innerHTML =
+      `<div class="empty">찾는 업소가 없어요.<br>검색어를 바꾸거나, 아는 업소라면 <a href="https://tinyurl.com/264y6vzp" target="_blank" rel="noopener">제보</a>해 주세요.</div>`;
+    return;
+  }
+  if (grouped){
+    document.getElementById("list").innerHTML = CATEGORIES.slice(1).map(c => {
+      const items = hits.filter(p => p.cat === c);
+      if (!items.length) return "";
+      const open = openGroups.has(c);
+      return `<button class="section ${open ? "open" : ""}" data-cat="${esc(c)}">
+          <h3>${esc(c)}</h3><span>${items.length}곳</span><span class="chev">${open ? "▾" : "▸"}</span></button>
+        <div class="group ${open ? "open" : ""}">${items.map(card).join("")}</div>`;
+    }).join("");
+    document.querySelectorAll(".section").forEach(b => b.onclick = () => {
+      openGroups.has(b.dataset.cat) ? openGroups.delete(b.dataset.cat) : openGroups.add(b.dataset.cat);
+      render();
+    });
+  } else {
+    document.getElementById("list").innerHTML = hits.map(card).join("");
+  }
+}
+
+function chips(el, items, cls, get, set){
+  el.innerHTML = items.map(i => {
+    const [v, label, n] = Array.isArray(i) ? i : [i, i, null];
+    return `<button class="chip ${cls} ${get() === v ? "on" : ""} ${n === 0 ? "zero" : ""}" data-v="${esc(v)}">${esc(label)}</button>`;
+  }).join("");
+  el.querySelectorAll(".chip").forEach(b => b.onclick = () => { set(b.dataset.v); drawChips(); render(); });
+}
+function drawChips(){
+  mapCat.value = cat;
+  const inCat = places.filter(p => cat === "전체" || p.cat === cat);
+  const regs = REGIONS.map(r => {
+    if (!places.length || r === "전체") return r;
+    const n = inCat.filter(p => p.region === r).length;
+    return [r, `${r} ${n}`, n];
+  });
+  const pop = document.getElementById("popular");
+  pop.innerHTML = `<span class="lab">인기 검색</span>` + POPULAR.map(t =>
+    `<button class="chip ${query.trim() === t ? "on" : ""}" data-v="${esc(t)}">${esc(t)}</button>`).join("");
+  pop.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    query = query.trim() === b.dataset.v ? "" : b.dataset.v;
+    qInput.value = query; drawChips(); render();
+  });
+  chips(document.getElementById("regions"), regs, "region", () => region, v => region = v);
+}
+const qInput = document.getElementById("q");
+qInput.value = query;
+qInput.addEventListener("input", e => { query = e.target.value; drawChips(); render(); });
+document.getElementById("clearQ").onclick = () => {
+  query = ""; qInput.value = ""; drawChips(); render(); qInput.focus();
+};
+document.getElementById("clearAll").onclick = () => {
+  cat = "전체"; region = "전체"; query = ""; qInput.value = "";
+  drawChips(); render();
+};
+document.getElementById("list").addEventListener("click", async e => {
+  const addr = e.target.closest(".addr");
+  if (addr){
+    try {
+      await navigator.clipboard.writeText(addr.dataset.copy);
+      const old = addr.textContent;
+      addr.textContent = "✓ 주소 복사됨"; addr.classList.add("copied");
+      setTimeout(() => { addr.textContent = old; addr.classList.remove("copied"); }, 1600);
+    } catch {}
+    return;
+  }
+  const more = e.target.closest(".morebtn");
+  if (more) more.nextElementSibling.classList.toggle("open");
+});
+document.getElementById("toggleAll").onclick = () => {
+  const all = CATEGORIES.slice(1).every(c => openGroups.has(c));
+  openGroups.clear();
+  if (!all) CATEGORIES.slice(1).forEach(c => openGroups.add(c));
+  render();
+};
+document.getElementById("copyLink").onclick = async e => {
+  try { await navigator.clipboard.writeText(location.href); e.target.textContent = "복사됐어요"; }
+  catch { e.target.textContent = "주소창에서 복사해 주세요"; }
+  setTimeout(() => e.target.textContent = "🔗 공유", 1800);
+};
+const topBtn = document.getElementById("topBtn");
+const controls = document.querySelector(".controls");
+function setControlsH(){
+  document.documentElement.style.setProperty("--controls-h", controls.offsetHeight + "px");
+}
+addEventListener("scroll", () => {
+  topBtn.style.display = scrollY > 600 ? "block" : "none";
+  controls.classList.toggle("slim", scrollY > 320);
+  setControlsH();
+});
+addEventListener("resize", setControlsH);
+setControlsH();
+topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+drawChips();
+
+fetch(CSV_URL)
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(text => {
+    places = parseCSV(text).slice(2)
+      .filter(r => r[1] && r[1].trim())
+      .map(r => ({ region: r[0] || "", name: r[1] || "", cat: r[2] || "", type: r[3] || "",
+                   status: r[4] || "", addr: r[5] || "", contact: r[6] || "", kname: r[7] || "", intro: r[8] || "" }));
+    viewToggle.disabled = false;
+    document.getElementById("sub").innerHTML =
+      `지금 <b>${places.length}곳</b>의 한인 업소가 등록돼 있어요. 카테고리나 동네로 골라보세요.`;
+    drawChips();
+    render();
+  })
+  .catch(() => {
+    viewToggle.hidden = true;
+    document.getElementById("sub").textContent = "정보를 불러오지 못했어요.";
+    document.getElementById("list").innerHTML =
+      `<div class="empty">잠시 후 다시 열어보거나,<br><a href="https://tinyurl.com/2dos6tnx" target="_blank" rel="noopener">업소록 스프레드시트</a>에서 바로 봐주세요.</div>`;
+  });
+</script>
+<script data-goatcounter="https://ottawa-korean.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
