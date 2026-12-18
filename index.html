@@ -139,7 +139,7 @@ footer a{color:var(--teal)}
     <button class="share" id="copyLink">🔗 공유</button></div>
   <main id="list"><div class="empty">불러오는 중이에요.</div></main>
 
-  <a class="tip" href="https://docs.google.com/spreadsheets/d/1YI9vUxNMevPJmILyWcPLXduqpjnhZS6ztO9d_aKHjtk/edit#gid=33" target="_blank" rel="noopener">
+  <a class="tip" href="https://tinyurl.com/264y6vzp" target="_blank" rel="noopener">
     <b>✎ 신규·수정·폐업 제보</b>
     <span>아는 업소가 있으면 알려주세요. 상호와 동네만 알아도 좋아요.</span>
   </a>
@@ -228,7 +228,7 @@ function card(p){
       ${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ""}
       ${p.addr || contactLine ? `<p class="sub2 dim">${addrHtml}${p.addr && contactLine ? " · " : ""}${contactLine}</p>` : ""}
       <button class="morebtn" type="button">⋯ 더보기</button>
-      <div class="more"><a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=33" target="_blank" rel="noopener">✎ 수정 제보</a></div>
+      <div class="more"><a href="https://tinyurl.com/264y6vzp" target="_blank" rel="noopener">✎ 수정 제보</a></div>
     </div>
     <div class="actions">${actions}</div>
   </article>`;
@@ -280,7 +280,7 @@ function render(){
   toggle.textContent = CATEGORIES.slice(1).every(c => openGroups.has(c)) ? "모두 접기" : "모두 펼치기";
   if (!hits.length){
     document.getElementById("list").innerHTML =
-      `<div class="empty">찾는 업소가 없어요.<br>검색어를 바꾸거나, 아는 업소라면 <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=33" target="_blank" rel="noopener">제보</a>해 주세요.</div>`;
+      `<div class="empty">찾는 업소가 없어요.<br>검색어를 바꾸거나, 아는 업소라면 <a href="https://tinyurl.com/264y6vzp" target="_blank" rel="noopener">제보</a>해 주세요.</div>`;
     return;
   }
   if (grouped){
